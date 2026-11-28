@@ -51,64 +51,181 @@
   >
     <div class="max-w-6xl h-dvh mx-auto">
       <!-- Brand column starts -->
-      <div class="flex w-full h-full">
+      <div class="flex w-full gap-20">
         <div
-          class="flex-1 flex flex-col justify-between min-w-2xl min-h4xl py-32"
+          class="flex-1 flex flex-col justify-between min-w-[37em] min-h-[49em] py-26"
         >
           <div class="flex items-center gap-2.5">
             <span><img src="./assets/images/favicon-32x32.png" alt="" /></span>
             <span class="font-[Michroma] font-bold">NEONCORE</span>
           </div>
+          <!--  -->
           <div class="text-7xl font-bold tracking-wide test font-[Quantico]">
             <span
               class="w-9 h-12 font-bold -skew-x-30 translate-x-4 border-x-8 mr-5 border-green-color inline-block"
             ></span>
-            JOIN THE NEXUS
+            <span class="">JOIN THE NEXUS</span>
+            <div
+              class="pt-6 uppercase text-[0.9rem] tracking-widest text-[#72777f] font-[Quantico]"
+            >
+              Initialize your NEONCORE identity
+            </div>
           </div>
-          <div
-            class="uppercase text-[0.9rem] tracking-widest text-[#72777f] font-[Quantico]"
-          >
-            Initialize your NEONCORE identity
+          <!--  -->
+          <div class="flex flex-col gap-3.5">
+            <div class="w-full border-b border-[#72777f]"></div>
+            <div
+              class="flex font-[Quantico] uppercase justify-between text-[#72777f] text-[0.9rem]"
+            >
+              <div class="tracking-widest">Operator ID</div>
+              <div class="tracking-widest">0/5 ready</div>
+            </div>
+            <div class="font-[Quantico] text-2xl text-[#778898]">
+              UNASSIGNED
+            </div>
+            <ul
+              class="font-[Quantico] uppercase text-[0.9rem] tracking-widest text-[#72777f]"
+            >
+              <li class="flex items-center gap-3">
+                <span>Callsign</span>
+                <span class="flex-1 border-b"></span>
+                <span>Pending</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span>Email</span>
+                <span class="flex-1 border-b"></span>
+                <span>Pending</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span>Password</span>
+                <span class="flex-1 border-b"></span>
+                <span>Pending</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span>Confirm</span>
+                <span class="flex-1 border-b"></span>
+                <span>Pending</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span>Terms</span>
+                <span class="flex-1 border-b"></span>
+                <span>Required</span>
+              </li>
+            </ul>
           </div>
-          <div class="w-full border-b border-[#72777f]"></div>
-          <div
-            class="flex font-[Quantico] uppercase justify-between text-[#72777f] text-[0.9rem]"
-          >
-            <div class="tracking-widest">Operator ID</div>
-            <div class="tracking-widest">0/5 ready</div>
-          </div>
-          <div class="font-[Quantico] text-2xl text-[#778898]">UNASSIGNED</div>
-          <ul
-            class="font-[Quantico] uppercase text-[0.9rem] tracking-widest text-[#72777f]"
-          >
-            <li class="flex items-center gap-3">
-              <span>Callsign</span>
-              <span class="flex-1 border-b"></span>
-              <span>Pending</span>
-            </li>
-            <li class="flex items-center gap-3">
-              <span>Email</span>
-              <span class="flex-1 border-b"></span>
-              <span>Pending</span>
-            </li>
-            <li class="flex items-center gap-3">
-              <span>Password</span>
-              <span class="flex-1 border-b"></span>
-              <span>Pending</span>
-            </li>
-            <li class="flex items-center gap-3">
-              <span>Confirm</span>
-              <span class="flex-1 border-b"></span>
-              <span>Pending</span>
-            </li>
-            <li class="flex items-center gap-3">
-              <span>Terms</span>
-              <span class="flex-1 border-b"></span>
-              <span>Required</span>
-            </li>
-          </ul>
+          <!--  -->
         </div>
-        <div class="flex-1 min-w-2xl"></div>
+        <div class="flex-1 min-w-[37em] flex items-center font-[Quantico]">
+          <!-- container -->
+          <div
+            class="min-w-[30em] min-h-[43em] bg-[#10151b] p-12 text-[#636a74]"
+          >
+            <div class="flex flex-col gap-2">
+              <div
+                class="flex font-[Quantico] text-[0.8em] justify-between tracking-widest"
+              >
+                <span class="text-[#d0d7df]">NEW OPERATOR</span>
+                <span class="text-[#636a74]">ALL FIELDS REQUIRED</span>
+              </div>
+              <div class="border-b flex-1"></div>
+            </div>
+
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-green-color text-[0.6em]">></span>
+                <span class="font-[Quantico] text-[0.66em] tracking-widest"
+                  >CALLSIGN</span
+                >
+              </div>
+              <div>
+                <form action="">
+                  <input
+                    type="text"
+                    class="border w-full h-10 font-[Quantico] p-3"
+                    placeholder="e.g. Vortex_07"
+                  />
+                </form>
+              </div>
+              <div class="text-[0.73em]">
+                3-20 characters: letters, numbers, _ or -
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-green-color text-[0.6em]">></span>
+                <span class="font-[Quantico] text-[0.66em] tracking-widest"
+                  >EMAIL</span
+                >
+              </div>
+              <div>
+                <form action="">
+                  <input
+                    type="text"
+                    class="border w-full h-10 font-[Quantico] p-3"
+                    placeholder="e.g. you@example.com"
+                  />
+                </form>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-green-color text-[0.6em]">></span>
+                <span class="font-[Quantico] text-[0.66em] tracking-widest"
+                  >PASSWORD</span
+                >
+              </div>
+              <div>
+                <form action="" class="relative">
+                  <input type="text" class="border w-full h-10" />
+                  <img
+                    src="./assets/images/icon-eye.svg"
+                    alt=""
+                    class="absolute top-2.5 right-2"
+                  />
+                </form>
+              </div>
+              <div class="text-[0.73em]">At least 8 characters</div>
+            </div>
+
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-green-color text-[0.6em]">></span>
+                <span class="font-[Quantico] text-[0.66em] tracking-widest"
+                  >CONFIRM PASSWORD</span
+                >
+              </div>
+              <div>
+                <form action="" class="relative">
+                  <input type="text" class="border w-full h-10" />
+                  <img
+                    src="./assets/images/icon-eye.svg"
+                    alt=""
+                    class="absolute top-2.5 right-2"
+                  />
+                </form>
+              </div>
+            </div>
+
+            <div>
+              <span
+                ><input
+                  type="checkbox"
+                  name=""
+                  id=""
+                  class="size-4 border border-amber-50 accent-yellow-950"
+              /></span>
+              <span class="text-[0.8em] [word-spacing:0.5em]"
+                >I accept the <span>Terms</span> and
+                <span>Private Policy</span>.</span
+              >
+            </div>
+
+            <div>INITIALISE ACCOUNT</div>
+            <div><span>Already an operator?</span> <span>Log in</span></div>
+          </div>
+        </div>
       </div>
     </div>
 

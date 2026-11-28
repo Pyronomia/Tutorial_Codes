@@ -8,7 +8,13 @@
       "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
+    --color-red-100: oklch(93.6% 0.032 17.717);
+    --color-red-400: oklch(70.4% 0.191 22.216);
+    --color-red-500: oklch(63.7% 0.237 25.331);
     --color-amber-50: oklch(98.7% 0.022 95.277);
+    --color-yellow-400: oklch(85.2% 0.199 91.936);
+    --color-yellow-950: oklch(28.6% 0.066 53.813);
+    --color-cyan-400: oklch(78.9% 0.154 211.53);
     --color-slate-600: oklch(44.6% 0.043 257.281);
     --color-gray-400: oklch(70.7% 0.022 261.325);
     --color-gray-500: oklch(55.1% 0.027 264.364);
@@ -16,8 +22,11 @@
     --color-gray-800: oklch(27.8% 0.033 256.848);
     --color-neutral-100: oklch(97% 0 none);
     --spacing: 0.25rem;
+    --container-xl: 36rem;
     --container-2xl: 42rem;
     --container-6xl: 72rem;
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
     --text-2xl: 1.5rem;
     --text-2xl--line-height: calc(2 / 1.5);
     --text-3xl: 1.875rem;
@@ -203,6 +212,21 @@
   .relative {
     position: relative;
   }
+  .top-0 {
+    top: 0px;
+  }
+  .top-2 {
+    top: calc(var(--spacing) * 2);
+  }
+  .top-2\.5 {
+    top: calc(var(--spacing) * 2.5);
+  }
+  .top-3 {
+    top: calc(var(--spacing) * 3);
+  }
+  .right-2 {
+    right: calc(var(--spacing) * 2);
+  }
   .container {
     width: 100%;
     @media (width >= 40rem) {
@@ -227,6 +251,12 @@
   .mr-5 {
     margin-right: calc(var(--spacing) * 5);
   }
+  .mb-4 {
+    margin-bottom: calc(var(--spacing) * 4);
+  }
+  .mb-12 {
+    margin-bottom: calc(var(--spacing) * 12);
+  }
   .block {
     display: block;
   }
@@ -248,8 +278,28 @@
   .table {
     display: table;
   }
+  .size-4 {
+    width: calc(var(--spacing) * 4);
+    height: calc(var(--spacing) * 4);
+  }
+  .size-6 {
+    width: calc(var(--spacing) * 6);
+    height: calc(var(--spacing) * 6);
+  }
+  .h-5 {
+    height: calc(var(--spacing) * 5);
+  }
+  .h-8 {
+    height: calc(var(--spacing) * 8);
+  }
+  .h-10 {
+    height: calc(var(--spacing) * 10);
+  }
   .h-12 {
     height: calc(var(--spacing) * 12);
+  }
+  .h-20 {
+    height: calc(var(--spacing) * 20);
   }
   .h-dvh {
     height: 100dvh;
@@ -257,8 +307,50 @@
   .h-full {
     height: 100%;
   }
+  .max-h-5 {
+    max-height: calc(var(--spacing) * 5);
+  }
+  .max-h-32 {
+    max-height: calc(var(--spacing) * 32);
+  }
+  .max-h-72 {
+    max-height: calc(var(--spacing) * 72);
+  }
+  .max-h-\[45em\] {
+    max-height: 45em;
+  }
+  .max-h-\[46em\] {
+    max-height: 46em;
+  }
+  .max-h-\[48em\] {
+    max-height: 48em;
+  }
+  .max-h-\[49em\] {
+    max-height: 49em;
+  }
+  .min-h-3 {
+    min-height: calc(var(--spacing) * 3);
+  }
+  .min-h-\[42em\] {
+    min-height: 42em;
+  }
+  .min-h-\[43em\] {
+    min-height: 43em;
+  }
+  .min-h-\[45em\] {
+    min-height: 45em;
+  }
+  .min-h-\[49em\] {
+    min-height: 49em;
+  }
+  .min-h-\[50em\] {
+    min-height: 50em;
+  }
   .w-9 {
     width: calc(var(--spacing) * 9);
+  }
+  .w-10 {
+    width: calc(var(--spacing) * 10);
   }
   .w-full {
     width: 100%;
@@ -268,6 +360,27 @@
   }
   .min-w-2xl {
     min-width: var(--container-2xl);
+  }
+  .min-w-\[1\.5xl\] {
+    min-width: 1.5xl;
+  }
+  .min-w-\[2xl\] {
+    min-width: 2xl;
+  }
+  .min-w-\[30em\] {
+    min-width: 30em;
+  }
+  .min-w-\[33em\] {
+    min-width: 33em;
+  }
+  .min-w-\[37em\] {
+    min-width: 37em;
+  }
+  .min-w-\[42em\] {
+    min-width: 42em;
+  }
+  .min-w-xl {
+    min-width: var(--container-xl);
   }
   .flex-1 {
     flex: 1;
@@ -289,6 +402,9 @@
   .resize {
     resize: both;
   }
+  .appearance-none {
+    appearance: none;
+  }
   .flex-col {
     flex-direction: column;
   }
@@ -306,6 +422,18 @@
   }
   .gap-3 {
     gap: calc(var(--spacing) * 3);
+  }
+  .gap-3\.5 {
+    gap: calc(var(--spacing) * 3.5);
+  }
+  .gap-8 {
+    gap: calc(var(--spacing) * 8);
+  }
+  .gap-16 {
+    gap: calc(var(--spacing) * 16);
+  }
+  .gap-20 {
+    gap: calc(var(--spacing) * 20);
   }
   .border {
     border-style: var(--tw-border-style);
@@ -349,11 +477,29 @@
   .border-\[\#72777f\] {
     border-color: #72777f;
   }
+  .border-amber-50 {
+    border-color: var(--color-amber-50);
+  }
   .border-green-color {
     border-color: var(--color-green-color);
   }
   .border-slate-600 {
     border-color: var(--color-slate-600);
+  }
+  .border-e-red-100 {
+    border-inline-end-color: var(--color-red-100);
+  }
+  .bg-\[\#0b121a\] {
+    background-color: #0b121a;
+  }
+  .bg-\[\#080e14c8\] {
+    background-color: #080e14c8;
+  }
+  .bg-\[\#121a22\] {
+    background-color: #121a22;
+  }
+  .bg-\[\#10151b\] {
+    background-color: #10151b;
   }
   .bg-\[hsl\(218_40\%_4\%\)\] {
     background-color: hsl(218 40% 4%);
@@ -364,6 +510,12 @@
   .bg-neutral-100 {
     background-color: var(--color-neutral-100);
   }
+  .bg-red-500 {
+    background-color: var(--color-red-500);
+  }
+  .bg-transparent {
+    background-color: transparent;
+  }
   .bg-\[url\(\.\/assets\/images\/pattern-backdrop\.svg\)\] {
     background-image: url(./assets/images/pattern-backdrop.svg);
   }
@@ -373,8 +525,41 @@
   .bg-no-repeat {
     background-repeat: no-repeat;
   }
+  .p-2 {
+    padding: calc(var(--spacing) * 2);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .p-6 {
+    padding: calc(var(--spacing) * 6);
+  }
+  .p-12 {
+    padding: calc(var(--spacing) * 12);
+  }
+  .py-26 {
+    padding-block: calc(var(--spacing) * 26);
+  }
+  .py-28 {
+    padding-block: calc(var(--spacing) * 28);
+  }
+  .py-30 {
+    padding-block: calc(var(--spacing) * 30);
+  }
   .py-32 {
     padding-block: calc(var(--spacing) * 32);
+  }
+  .pt-6 {
+    padding-top: calc(var(--spacing) * 6);
+  }
+  .pt-12 {
+    padding-top: calc(var(--spacing) * 12);
+  }
+  .pb-12 {
+    padding-bottom: calc(var(--spacing) * 12);
+  }
+  .text-center {
+    text-align: center;
   }
   .font-\[Michroma\] {
     font-family: Michroma;
@@ -413,14 +598,51 @@
     font-size: var(--text-8xl);
     line-height: var(--tw-leading, var(--text-8xl--line-height));
   }
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+  .text-\[0\.2em\] {
+    font-size: 0.2em;
+  }
   .text-\[0\.5rem\] {
     font-size: 0.5rem;
+  }
+  .text-\[0\.6em\] {
+    font-size: 0.6em;
+  }
+  .text-\[0\.7em\] {
+    font-size: 0.7em;
   }
   .text-\[0\.7rem\] {
     font-size: 0.7rem;
   }
+  .text-\[0\.8em\] {
+    font-size: 0.8em;
+  }
+  .text-\[0\.9em\] {
+    font-size: 0.9em;
+  }
   .text-\[0\.9rem\] {
     font-size: 0.9rem;
+  }
+  .text-\[0\.62em\] {
+    font-size: 0.62em;
+  }
+  .text-\[0\.64em\] {
+    font-size: 0.64em;
+  }
+  .text-\[0\.65em\] {
+    font-size: 0.65em;
+  }
+  .text-\[0\.66em\] {
+    font-size: 0.66em;
+  }
+  .text-\[0\.73em\] {
+    font-size: 0.73em;
+  }
+  .text-\[0\.75em\] {
+    font-size: 0.75em;
   }
   .text-\[2rem\] {
     font-size: 2rem;
@@ -474,11 +696,17 @@
   .text-\[\#454f59\] {
     color: #454f59;
   }
+  .text-\[\#636a74\] {
+    color: #636a74;
+  }
   .text-\[\#72777f\] {
     color: #72777f;
   }
   .text-\[\#778898\] {
     color: #778898;
+  }
+  .text-\[\#d0d7df\] {
+    color: #d0d7df;
   }
   .text-\[0\.5xl\] {
     color: 0.5xl;
@@ -501,6 +729,9 @@
   .text-gray-800 {
     color: var(--color-gray-800);
   }
+  .text-green-color {
+    color: var(--color-green-color);
+  }
   .text-neutral-100 {
     color: var(--color-neutral-100);
   }
@@ -515,6 +746,18 @@
   }
   .underline {
     text-decoration-line: underline;
+  }
+  .accent-amber-50 {
+    accent-color: var(--color-amber-50);
+  }
+  .accent-cyan-400 {
+    accent-color: var(--color-cyan-400);
+  }
+  .accent-yellow-400 {
+    accent-color: var(--color-yellow-400);
+  }
+  .accent-yellow-950 {
+    accent-color: var(--color-yellow-950);
   }
   .outline {
     outline-style: var(--tw-outline-style);
@@ -540,11 +783,32 @@
     --tw-ease: var(--ease-out);
     transition-timing-function: var(--ease-out);
   }
+  .\[word-spacing\:0\.1em\] {
+    word-spacing: 0.1em;
+  }
+  .\[word-spacing\:0\.3em\] {
+    word-spacing: 0.3em;
+  }
+  .\[word-spacing\:0\.5em\] {
+    word-spacing: 0.5em;
+  }
+  .\[word-spacing\:0\.25em\] {
+    word-spacing: 0.25em;
+  }
+  .\[word-spacing\:2em\] {
+    word-spacing: 2em;
+  }
   .text-shadow-gray-500 {
     --tw-text-shadow-color: oklch(55.1% 0.027 264.364);
     @supports (color: color-mix(in lab, red, red)) {
       --tw-text-shadow-color: color-mix(in oklab, var(--color-gray-500) var(--tw-text-shadow-alpha), transparent);
     }
+  }
+  .checked\:bg-cyan-400:checked {
+    background-color: var(--color-cyan-400);
+  }
+  .checked\:bg-red-400:checked {
+    background-color: var(--color-red-400);
   }
 }
 @import url("https://fonts.google.com/specimen/Orbitron");
