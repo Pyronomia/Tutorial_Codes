@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@import url("https://fonts.google.com/specimen/Orbitron");
+@import url("https://fonts.google.com/specimen/JetBrains+Mono");
+
+@theme {
+  --container-page: 1200px;
+  --color-green-color: #bef737;
+}
+/* 
+.test {
+  font-family: "Michroma", sans-serif;
+} */
