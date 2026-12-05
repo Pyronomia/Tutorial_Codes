@@ -50,3 +50,25 @@ function validateEmail() {
 
 callSignInput.addEventListener("input", validateCallSign);
 emailInput.addEventListener("input", validateEmail);
+
+function checkPassword(password) {
+  if (!password) {
+    return { score: 0, label: "Empty", feedback: ["Enter a password."] };
+  }
+
+  const result = zxcvbn(password);
+  const labels = ["Very weak", "Weak", "Fair", "Strong", "Very strong"];
+
+  return {
+    score: result.score, // 0 to 4
+    label: labels[result.score],
+    crackTime: result.crack_times_display.offline_slow_hashing_1e4_per_second,
+    feedback: [
+      ...(result.feedback.warning ? [result.feedback.warning] : []),
+      ...result.feedback.suggestions,
+    ],
+  };
+}
+
+console.log(checkPassword("lek90"));
+// score 0 or 1, warning about a common password
