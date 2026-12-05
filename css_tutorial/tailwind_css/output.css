@@ -8,44 +8,23 @@
       "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
-    --color-red-100: oklch(93.6% 0.032 17.717);
+    --color-red-300: oklch(80.8% 0.114 19.571);
     --color-red-400: oklch(70.4% 0.191 22.216);
     --color-red-500: oklch(63.7% 0.237 25.331);
     --color-amber-50: oklch(98.7% 0.022 95.277);
-    --color-yellow-400: oklch(85.2% 0.199 91.936);
-    --color-yellow-950: oklch(28.6% 0.066 53.813);
-    --color-cyan-400: oklch(78.9% 0.154 211.53);
-    --color-slate-600: oklch(44.6% 0.043 257.281);
-    --color-gray-400: oklch(70.7% 0.022 261.325);
-    --color-gray-500: oklch(55.1% 0.027 264.364);
-    --color-gray-600: oklch(44.6% 0.03 256.802);
-    --color-gray-800: oklch(27.8% 0.033 256.848);
+    --color-gray-100: oklch(96.7% 0.003 264.542);
+    --color-gray-200: oklch(92.8% 0.006 264.531);
+    --color-gray-300: oklch(87.2% 0.01 258.338);
     --color-neutral-100: oklch(97% 0 none);
+    --color-black: #000;
     --spacing: 0.25rem;
-    --container-xl: 36rem;
-    --container-2xl: 42rem;
     --container-6xl: 72rem;
-    --text-xl: 1.25rem;
-    --text-xl--line-height: calc(1.75 / 1.25);
     --text-2xl: 1.5rem;
     --text-2xl--line-height: calc(2 / 1.5);
-    --text-3xl: 1.875rem;
-    --text-3xl--line-height: calc(2.25 / 1.875);
-    --text-4xl: 2.25rem;
-    --text-4xl--line-height: calc(2.5 / 2.25);
-    --text-5xl: 3rem;
-    --text-5xl--line-height: 1;
-    --text-6xl: 3.75rem;
-    --text-6xl--line-height: 1;
     --text-7xl: 4.5rem;
     --text-7xl--line-height: 1;
-    --text-8xl: 6rem;
-    --text-8xl--line-height: 1;
     --font-weight-bold: 700;
-    --tracking-tight: -0.025em;
-    --tracking-normal: 0em;
     --tracking-wide: 0.025em;
-    --tracking-wider: 0.05em;
     --tracking-widest: 0.1em;
     --ease-in: cubic-bezier(0.4, 0, 1, 1);
     --ease-out: cubic-bezier(0, 0, 0.2, 1);
@@ -221,11 +200,17 @@
   .top-2\.5 {
     top: calc(var(--spacing) * 2.5);
   }
-  .top-3 {
-    top: calc(var(--spacing) * 3);
+  .right-0 {
+    right: 0px;
   }
   .right-2 {
     right: calc(var(--spacing) * 2);
+  }
+  .bottom-0 {
+    bottom: 0px;
+  }
+  .left-0 {
+    left: 0px;
   }
   .container {
     width: 100%;
@@ -251,11 +236,8 @@
   .mr-5 {
     margin-right: calc(var(--spacing) * 5);
   }
-  .mb-4 {
-    margin-bottom: calc(var(--spacing) * 4);
-  }
-  .mb-12 {
-    margin-bottom: calc(var(--spacing) * 12);
+  .ml-2 {
+    margin-left: calc(var(--spacing) * 2);
   }
   .block {
     display: block;
@@ -268,6 +250,9 @@
   }
   .grid {
     display: grid;
+  }
+  .hidden {
+    display: none;
   }
   .inline {
     display: inline;
@@ -282,15 +267,14 @@
     width: calc(var(--spacing) * 4);
     height: calc(var(--spacing) * 4);
   }
-  .size-6 {
-    width: calc(var(--spacing) * 6);
-    height: calc(var(--spacing) * 6);
+  .h-0 {
+    height: 0px;
   }
-  .h-5 {
-    height: calc(var(--spacing) * 5);
+  .h-0\.75 {
+    height: calc(var(--spacing) * 0.75);
   }
-  .h-8 {
-    height: calc(var(--spacing) * 8);
+  .h-4 {
+    height: calc(var(--spacing) * 4);
   }
   .h-10 {
     height: calc(var(--spacing) * 10);
@@ -298,59 +282,20 @@
   .h-12 {
     height: calc(var(--spacing) * 12);
   }
-  .h-20 {
-    height: calc(var(--spacing) * 20);
-  }
   .h-dvh {
     height: 100dvh;
   }
-  .h-full {
-    height: 100%;
-  }
-  .max-h-5 {
-    max-height: calc(var(--spacing) * 5);
-  }
-  .max-h-32 {
-    max-height: calc(var(--spacing) * 32);
-  }
-  .max-h-72 {
-    max-height: calc(var(--spacing) * 72);
-  }
-  .max-h-\[45em\] {
-    max-height: 45em;
-  }
-  .max-h-\[46em\] {
-    max-height: 46em;
-  }
-  .max-h-\[48em\] {
-    max-height: 48em;
-  }
-  .max-h-\[49em\] {
-    max-height: 49em;
-  }
-  .min-h-3 {
-    min-height: calc(var(--spacing) * 3);
-  }
-  .min-h-\[42em\] {
-    min-height: 42em;
-  }
-  .min-h-\[43em\] {
-    min-height: 43em;
-  }
-  .min-h-\[45em\] {
-    min-height: 45em;
+  .min-h-\[41em\] {
+    min-height: 41em;
   }
   .min-h-\[49em\] {
     min-height: 49em;
   }
-  .min-h-\[50em\] {
-    min-height: 50em;
+  .w-4 {
+    width: calc(var(--spacing) * 4);
   }
   .w-9 {
     width: calc(var(--spacing) * 9);
-  }
-  .w-10 {
-    width: calc(var(--spacing) * 10);
   }
   .w-full {
     width: 100%;
@@ -358,29 +303,11 @@
   .max-w-6xl {
     max-width: var(--container-6xl);
   }
-  .min-w-2xl {
-    min-width: var(--container-2xl);
-  }
-  .min-w-\[1\.5xl\] {
-    min-width: 1.5xl;
-  }
-  .min-w-\[2xl\] {
-    min-width: 2xl;
-  }
   .min-w-\[30em\] {
     min-width: 30em;
   }
-  .min-w-\[33em\] {
-    min-width: 33em;
-  }
   .min-w-\[37em\] {
     min-width: 37em;
-  }
-  .min-w-\[42em\] {
-    min-width: 42em;
-  }
-  .min-w-xl {
-    min-width: var(--container-xl);
   }
   .flex-1 {
     flex: 1;
@@ -402,8 +329,8 @@
   .resize {
     resize: both;
   }
-  .appearance-none {
-    appearance: none;
+  .grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .flex-col {
     flex-direction: column;
@@ -413,6 +340,18 @@
   }
   .justify-between {
     justify-content: space-between;
+  }
+  .gap-0 {
+    gap: 0px;
+  }
+  .gap-0\.5 {
+    gap: calc(var(--spacing) * 0.5);
+  }
+  .gap-1 {
+    gap: var(--spacing);
+  }
+  .gap-1\.5 {
+    gap: calc(var(--spacing) * 1.5);
   }
   .gap-2 {
     gap: calc(var(--spacing) * 2);
@@ -426,11 +365,8 @@
   .gap-3\.5 {
     gap: calc(var(--spacing) * 3.5);
   }
-  .gap-8 {
-    gap: calc(var(--spacing) * 8);
-  }
-  .gap-16 {
-    gap: calc(var(--spacing) * 16);
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
   }
   .gap-20 {
     gap: calc(var(--spacing) * 20);
@@ -439,23 +375,19 @@
     border-style: var(--tw-border-style);
     border-width: 1px;
   }
-  .border-\[0\.1px\] {
-    border-style: var(--tw-border-style);
-    border-width: 0.1px;
-  }
-  .border-\[0\.5px\] {
-    border-style: var(--tw-border-style);
-    border-width: 0.5px;
-  }
   .border-x-8 {
     border-inline-style: var(--tw-border-style);
     border-inline-width: 8px;
   }
-  .border-b {
-    border-bottom-style: var(--tw-border-style);
-    border-bottom-width: 1px;
+  .border-t-2 {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 2px;
   }
-  .border-b-1 {
+  .border-r-2 {
+    border-right-style: var(--tw-border-style);
+    border-right-width: 2px;
+  }
+  .border-b {
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 1px;
   }
@@ -463,16 +395,9 @@
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 2px;
   }
-  .border-b-8 {
-    border-bottom-style: var(--tw-border-style);
-    border-bottom-width: 8px;
-  }
-  .border-b-\[1px\] {
-    border-bottom-style: var(--tw-border-style);
-    border-bottom-width: 1px;
-  }
-  .border-\[\#191e23\] {
-    border-color: #191e23;
+  .border-l-2 {
+    border-left-style: var(--tw-border-style);
+    border-left-width: 2px;
   }
   .border-\[\#72777f\] {
     border-color: #72777f;
@@ -483,20 +408,17 @@
   .border-green-color {
     border-color: var(--color-green-color);
   }
-  .border-slate-600 {
-    border-color: var(--color-slate-600);
+  .border-red-300 {
+    border-color: var(--color-red-300);
   }
-  .border-e-red-100 {
-    border-inline-end-color: var(--color-red-100);
+  .border-red-400 {
+    border-color: var(--color-red-400);
   }
-  .bg-\[\#0b121a\] {
-    background-color: #0b121a;
+  .bg-\[\#636a74\] {
+    background-color: #636a74;
   }
-  .bg-\[\#080e14c8\] {
-    background-color: #080e14c8;
-  }
-  .bg-\[\#121a22\] {
-    background-color: #121a22;
+  .bg-\[\#06090e\] {
+    background-color: #06090e;
   }
   .bg-\[\#10151b\] {
     background-color: #10151b;
@@ -504,17 +426,11 @@
   .bg-\[hsl\(218_40\%_4\%\)\] {
     background-color: hsl(218 40% 4%);
   }
-  .bg-amber-50 {
-    background-color: var(--color-amber-50);
+  .bg-gray-300 {
+    background-color: var(--color-gray-300);
   }
   .bg-neutral-100 {
     background-color: var(--color-neutral-100);
-  }
-  .bg-red-500 {
-    background-color: var(--color-red-500);
-  }
-  .bg-transparent {
-    background-color: transparent;
   }
   .bg-\[url\(\.\/assets\/images\/pattern-backdrop\.svg\)\] {
     background-image: url(./assets/images/pattern-backdrop.svg);
@@ -525,38 +441,17 @@
   .bg-no-repeat {
     background-repeat: no-repeat;
   }
-  .p-2 {
-    padding: calc(var(--spacing) * 2);
-  }
   .p-3 {
     padding: calc(var(--spacing) * 3);
-  }
-  .p-6 {
-    padding: calc(var(--spacing) * 6);
   }
   .p-12 {
     padding: calc(var(--spacing) * 12);
   }
-  .py-26 {
-    padding-block: calc(var(--spacing) * 26);
-  }
   .py-28 {
     padding-block: calc(var(--spacing) * 28);
   }
-  .py-30 {
-    padding-block: calc(var(--spacing) * 30);
-  }
-  .py-32 {
-    padding-block: calc(var(--spacing) * 32);
-  }
   .pt-6 {
     padding-top: calc(var(--spacing) * 6);
-  }
-  .pt-12 {
-    padding-top: calc(var(--spacing) * 12);
-  }
-  .pb-12 {
-    padding-bottom: calc(var(--spacing) * 12);
   }
   .text-center {
     text-align: center;
@@ -574,66 +469,18 @@
     font-size: var(--text-2xl);
     line-height: var(--tw-leading, var(--text-2xl--line-height));
   }
-  .text-3xl {
-    font-size: var(--text-3xl);
-    line-height: var(--tw-leading, var(--text-3xl--line-height));
-  }
-  .text-4xl {
-    font-size: var(--text-4xl);
-    line-height: var(--tw-leading, var(--text-4xl--line-height));
-  }
-  .text-5xl {
-    font-size: var(--text-5xl);
-    line-height: var(--tw-leading, var(--text-5xl--line-height));
-  }
-  .text-6xl {
-    font-size: var(--text-6xl);
-    line-height: var(--tw-leading, var(--text-6xl--line-height));
-  }
   .text-7xl {
     font-size: var(--text-7xl);
     line-height: var(--tw-leading, var(--text-7xl--line-height));
   }
-  .text-8xl {
-    font-size: var(--text-8xl);
-    line-height: var(--tw-leading, var(--text-8xl--line-height));
-  }
-  .text-xl {
-    font-size: var(--text-xl);
-    line-height: var(--tw-leading, var(--text-xl--line-height));
-  }
-  .text-\[0\.2em\] {
-    font-size: 0.2em;
-  }
-  .text-\[0\.5rem\] {
-    font-size: 0.5rem;
-  }
   .text-\[0\.6em\] {
     font-size: 0.6em;
-  }
-  .text-\[0\.7em\] {
-    font-size: 0.7em;
-  }
-  .text-\[0\.7rem\] {
-    font-size: 0.7rem;
   }
   .text-\[0\.8em\] {
     font-size: 0.8em;
   }
-  .text-\[0\.9em\] {
-    font-size: 0.9em;
-  }
   .text-\[0\.9rem\] {
     font-size: 0.9rem;
-  }
-  .text-\[0\.62em\] {
-    font-size: 0.62em;
-  }
-  .text-\[0\.64em\] {
-    font-size: 0.64em;
-  }
-  .text-\[0\.65em\] {
-    font-size: 0.65em;
   }
   .text-\[0\.66em\] {
     font-size: 0.66em;
@@ -641,60 +488,21 @@
   .text-\[0\.73em\] {
     font-size: 0.73em;
   }
-  .text-\[0\.75em\] {
-    font-size: 0.75em;
-  }
-  .text-\[2rem\] {
-    font-size: 2rem;
-  }
-  .text-\[3\.5rem\] {
-    font-size: 3.5rem;
-  }
-  .text-\[3rem\] {
-    font-size: 3rem;
-  }
-  .leading-2 {
-    --tw-leading: calc(var(--spacing) * 2);
-    line-height: calc(var(--spacing) * 2);
-  }
-  .leading-7 {
-    --tw-leading: calc(var(--spacing) * 7);
-    line-height: calc(var(--spacing) * 7);
-  }
-  .leading-10 {
-    --tw-leading: calc(var(--spacing) * 10);
-    line-height: calc(var(--spacing) * 10);
-  }
-  .leading-12 {
-    --tw-leading: calc(var(--spacing) * 12);
-    line-height: calc(var(--spacing) * 12);
+  .font-\[0\.8em\] {
+    --tw-font-weight: 0.8em;
+    font-weight: 0.8em;
   }
   .font-bold {
     --tw-font-weight: var(--font-weight-bold);
     font-weight: var(--font-weight-bold);
   }
-  .tracking-normal {
-    --tw-tracking: var(--tracking-normal);
-    letter-spacing: var(--tracking-normal);
-  }
-  .tracking-tight {
-    --tw-tracking: var(--tracking-tight);
-    letter-spacing: var(--tracking-tight);
-  }
   .tracking-wide {
     --tw-tracking: var(--tracking-wide);
     letter-spacing: var(--tracking-wide);
   }
-  .tracking-wider {
-    --tw-tracking: var(--tracking-wider);
-    letter-spacing: var(--tracking-wider);
-  }
   .tracking-widest {
     --tw-tracking: var(--tracking-widest);
     letter-spacing: var(--tracking-widest);
-  }
-  .text-\[\#454f59\] {
-    color: #454f59;
   }
   .text-\[\#636a74\] {
     color: #636a74;
@@ -708,26 +516,17 @@
   .text-\[\#d0d7df\] {
     color: #d0d7df;
   }
-  .text-\[0\.5xl\] {
-    color: 0.5xl;
-  }
-  .text-\[5\.5xl\] {
-    color: 5.5xl;
-  }
   .text-\[hsl\(208_49\%_92\%\)\] {
     color: hsl(208 49% 92%);
   }
-  .text-gray-400 {
-    color: var(--color-gray-400);
+  .text-black {
+    color: var(--color-black);
   }
-  .text-gray-500 {
-    color: var(--color-gray-500);
+  .text-gray-100 {
+    color: var(--color-gray-100);
   }
-  .text-gray-600 {
-    color: var(--color-gray-600);
-  }
-  .text-gray-800 {
-    color: var(--color-gray-800);
+  .text-gray-200 {
+    color: var(--color-gray-200);
   }
   .text-green-color {
     color: var(--color-green-color);
@@ -735,11 +534,14 @@
   .text-neutral-100 {
     color: var(--color-neutral-100);
   }
+  .text-red-300 {
+    color: var(--color-red-300);
+  }
+  .text-red-400 {
+    color: var(--color-red-400);
+  }
   .uppercase {
     text-transform: uppercase;
-  }
-  .font-stretch-125\% {
-    font-stretch: 125%;
   }
   .line-through {
     text-decoration-line: line-through;
@@ -747,17 +549,18 @@
   .underline {
     text-decoration-line: underline;
   }
-  .accent-amber-50 {
-    accent-color: var(--color-amber-50);
+  .accent-\[\#\] {
+    accent-color: #;
   }
-  .accent-cyan-400 {
-    accent-color: var(--color-cyan-400);
+  .shadow-\[2\.5px_2\.5px_0\] {
+    --tw-shadow: 2.5px 2.5px 0 var(--tw-shadow-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
-  .accent-yellow-400 {
-    accent-color: var(--color-yellow-400);
-  }
-  .accent-yellow-950 {
-    accent-color: var(--color-yellow-950);
+  .shadow-green-color {
+    --tw-shadow-color: #bef737;
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-shadow-color: color-mix(in oklab, var(--color-green-color) var(--tw-shadow-alpha), transparent);
+    }
   }
   .outline {
     outline-style: var(--tw-outline-style);
@@ -783,32 +586,19 @@
     --tw-ease: var(--ease-out);
     transition-timing-function: var(--ease-out);
   }
-  .\[word-spacing\:0\.1em\] {
-    word-spacing: 0.1em;
-  }
-  .\[word-spacing\:0\.3em\] {
-    word-spacing: 0.3em;
-  }
   .\[word-spacing\:0\.5em\] {
     word-spacing: 0.5em;
   }
-  .\[word-spacing\:0\.25em\] {
-    word-spacing: 0.25em;
+  .user-invalid\:border-red-300:user-invalid {
+    border-color: var(--color-red-300);
   }
-  .\[word-spacing\:2em\] {
-    word-spacing: 2em;
+  .user-invalid\:border-red-400:user-invalid {
+    border-color: var(--color-red-400);
   }
-  .text-shadow-gray-500 {
-    --tw-text-shadow-color: oklch(55.1% 0.027 264.364);
-    @supports (color: color-mix(in lab, red, red)) {
-      --tw-text-shadow-color: color-mix(in oklab, var(--color-gray-500) var(--tw-text-shadow-alpha), transparent);
+  @media (hover: hover) {
+    .hover\:cursor-pointer:hover {
+      cursor: pointer;
     }
-  }
-  .checked\:bg-cyan-400:checked {
-    background-color: var(--color-cyan-400);
-  }
-  .checked\:bg-red-400:checked {
-    background-color: var(--color-red-400);
   }
 }
 @import url("https://fonts.google.com/specimen/Orbitron");
@@ -853,10 +643,6 @@
   inherits: false;
   initial-value: solid;
 }
-@property --tw-leading {
-  syntax: "*";
-  inherits: false;
-}
 @property --tw-font-weight {
   syntax: "*";
   inherits: false;
@@ -864,6 +650,71 @@
 @property --tw-tracking {
   syntax: "*";
   inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
 }
 @property --tw-outline-style {
   syntax: "*";
@@ -927,15 +778,6 @@
   syntax: "*";
   inherits: false;
 }
-@property --tw-text-shadow-color {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-text-shadow-alpha {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 100%;
-}
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
@@ -948,9 +790,22 @@
       --tw-skew-x: initial;
       --tw-skew-y: initial;
       --tw-border-style: solid;
-      --tw-leading: initial;
       --tw-font-weight: initial;
       --tw-tracking: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
       --tw-outline-style: solid;
       --tw-blur: initial;
       --tw-brightness: initial;
@@ -966,8 +821,6 @@
       --tw-drop-shadow-alpha: 100%;
       --tw-drop-shadow-size: initial;
       --tw-ease: initial;
-      --tw-text-shadow-color: initial;
-      --tw-text-shadow-alpha: 100%;
     }
   }
 }

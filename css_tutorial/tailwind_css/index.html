@@ -53,7 +53,7 @@
       <!-- Brand column starts -->
       <div class="flex w-full gap-20">
         <div
-          class="flex-1 flex flex-col justify-between min-w-[37em] min-h-[49em] py-26"
+          class="flex-1 flex flex-col justify-between min-w-[37em] min-h-[49em] py-28"
         >
           <div class="flex items-center gap-2.5">
             <span><img src="./assets/images/favicon-32x32.png" alt="" /></span>
@@ -64,7 +64,7 @@
             <span
               class="w-9 h-12 font-bold -skew-x-30 translate-x-4 border-x-8 mr-5 border-green-color inline-block"
             ></span>
-            <span class="">JOIN THE NEXUS</span>
+            <h1 class="inline">JOIN THE NEXUS</h1>
             <div
               class="pt-6 uppercase text-[0.9rem] tracking-widest text-[#72777f] font-[Quantico]"
             >
@@ -118,9 +118,15 @@
         <div class="flex-1 min-w-[37em] flex items-center font-[Quantico]">
           <!-- container -->
           <div
-            class="min-w-[30em] min-h-[43em] bg-[#10151b] p-12 text-[#636a74]"
+            class="min-w-[30em] min-h-[41em] bg-[#10151b] p-12 text-[#636a74] flex flex-col gap-4 relative"
           >
-            <div class="flex flex-col gap-2">
+            <span
+              class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-green-color"
+            ></span>
+            <span
+              class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-green-color"
+            ></span>
+            <div class="flex flex-col gap-3">
               <div
                 class="flex font-[Quantico] text-[0.8em] justify-between tracking-widest"
               >
@@ -130,7 +136,7 @@
               <div class="border-b flex-1"></div>
             </div>
 
-            <div>
+            <div class="flex flex-col gap-1.5">
               <div class="flex items-center gap-2">
                 <span class="text-green-color text-[0.6em]">></span>
                 <span class="font-[Quantico] text-[0.66em] tracking-widest"
@@ -141,17 +147,23 @@
                 <form action="">
                   <input
                     type="text"
-                    class="border w-full h-10 font-[Quantico] p-3"
+                    id="callsign-input"
+                    class="bg-[#06090e] border w-full h-10 font-[Quantico] p-3"
                     placeholder="e.g. Vortex_07"
                   />
                 </form>
               </div>
-              <div class="text-[0.73em]">
-                3-20 characters: letters, numbers, _ or -
+              <div class="text-[0.73em] flex gap-2">
+                <span class="hidden" id="callsign-alert"
+                  ><img src="./assets/images/icon-alert.svg" alt=""
+                /></span>
+                <span id="callsign-info">
+                  3-20 characters: letters, numbers, _ or -
+                </span>
               </div>
             </div>
 
-            <div>
+            <div class="flex flex-col gap-1.5">
               <div class="flex items-center gap-2">
                 <span class="text-green-color text-[0.6em]">></span>
                 <span class="font-[Quantico] text-[0.66em] tracking-widest"
@@ -161,15 +173,25 @@
               <div>
                 <form action="">
                   <input
-                    type="text"
-                    class="border w-full h-10 font-[Quantico] p-3"
+                    type="email"
+                    id="email-input"
+                    required
+                    class="bg-[#06090e] border w-full h-10 font-[Quantico] p-3"
                     placeholder="e.g. you@example.com"
                   />
                 </form>
               </div>
+              <div class="flex gap-2">
+                <span class="hidden" id="email-alert"
+                  ><img src="./assets/images/icon-alert.svg" alt=""
+                /></span>
+                <span id="email-info" class="text-[0.73em] hidden text-red-300"
+                  >Enter a valid email, like you@example.com</span
+                >
+              </div>
             </div>
 
-            <div>
+            <div class="flex flex-col gap-1.5">
               <div class="flex items-center gap-2">
                 <span class="text-green-color text-[0.6em]">></span>
                 <span class="font-[Quantico] text-[0.66em] tracking-widest"
@@ -178,18 +200,37 @@
               </div>
               <div>
                 <form action="" class="relative">
-                  <input type="text" class="border w-full h-10" />
+                  <input
+                    type="text"
+                    id="password-input"
+                    class="bg-[#06090e] border w-full h-10"
+                  />
                   <img
                     src="./assets/images/icon-eye.svg"
                     alt=""
-                    class="absolute top-2.5 right-2"
+                    class="absolute top-2.5 right-2 hover:cursor-pointer"
                   />
                 </form>
               </div>
-              <div class="text-[0.73em]">At least 8 characters</div>
+
+              <div>
+                <div class="w-full h-0.75 grid grid-cols-4 gap-1.5 password">
+                  <div class="bg-[#636a74]"></div>
+                  <div class="bg-[#636a74]"></div>
+                  <div class="bg-[#636a74]"></div>
+                  <div class="bg-[#636a74]"></div>
+                </div>
+              </div>
+              <div class="text-[0.73em]">
+                <span class="hidden" id="password-alert"
+                  ><img src="./assets/images/icon-alert.svg" alt=""
+                /></span>
+                <span id="password-info">At least 8 characters</span>
+                <span id="password-strength" class="ml-2"></span>
+              </div>
             </div>
 
-            <div>
+            <div class="flex flex-col gap-1.5">
               <div class="flex items-center gap-2">
                 <span class="text-green-color text-[0.6em]">></span>
                 <span class="font-[Quantico] text-[0.66em] tracking-widest"
@@ -198,37 +239,72 @@
               </div>
               <div>
                 <form action="" class="relative">
-                  <input type="text" class="border w-full h-10" />
+                  <input
+                    type="text"
+                    id="confirm-password-input"
+                    class="bg-[#06090e] border w-full h-10"
+                  />
                   <img
                     src="./assets/images/icon-eye.svg"
                     alt=""
-                    class="absolute top-2.5 right-2"
+                    class="absolute top-2.5 right-2 hover:cursor-pointer"
                   />
                 </form>
               </div>
+              <div class="text-[0.73em]">
+                <span class="hidden" id="confirm-password-alert"
+                  ><img src="./assets/images/icon-alert.svg" alt=""
+                /></span>
+                <span id="confirm-password-info">Passwords do not match</span>
+              </div>
             </div>
 
-            <div>
-              <span
-                ><input
-                  type="checkbox"
-                  name=""
-                  id=""
-                  class="size-4 border border-amber-50 accent-yellow-950"
-              /></span>
-              <span class="text-[0.8em] [word-spacing:0.5em]"
-                >I accept the <span>Terms</span> and
-                <span>Private Policy</span>.</span
-              >
+            <div class="flex flex-col gap-0.5">
+              <div class="flex items-center gap-3">
+                <span
+                  ><input
+                    type="checkbox"
+                    name=""
+                    id=""
+                    class="size-4 border border-amber-50 accent-[#] hover:cursor-pointer"
+                /></span>
+                <span class="text-[0.8em] [word-spacing:0.5em]"
+                  >I accept the
+                  <span class="text-gray-100 underline hover:cursor-pointer"
+                    >Terms</span
+                  >
+                  and
+                  <span class="text-gray-100 underline hover:cursor-pointer"
+                    >Private Policy</span
+                  >.</span
+                >
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="hidden" id="accept-terms-alert"
+                  ><img src="./assets/images/icon-alert.svg" alt=""
+                /></span>
+                <span id="accept-terms-info" class="text-[0.8em]"
+                  >Accept the terms to continue</span
+                >
+              </div>
             </div>
 
-            <div>INITIALISE ACCOUNT</div>
-            <div><span>Already an operator?</span> <span>Log in</span></div>
+            <div
+              class="w-full p-3 text-[0.8em] text-center text-black bg-gray-300 tracking-widest shadow-[2.5px_2.5px_0] shadow-green-color hover:cursor-pointer"
+            >
+              INITIALISE ACCOUNT
+            </div>
+            <div class="text-center">
+              <span>Already an operator?</span>
+              <span class="text-gray-200 hover:cursor-pointer">Log in</span>
+            </div>
           </div>
         </div>
       </div>
     </div>
-
+    <!-- NEXT THINGS TO WORK ON
+ INITIALISE ACCOUNT AND THE STUFF BELOW IT
+ SETTING THE FLEX PROPERTY FOR THE ELEMENTS -->
     <!-- NEONCORE logo -->
 
     <!-- Operator ID readout (on tablet and mobile it becomes a one-line strip: Operator ID + callsign) -->
@@ -279,5 +355,7 @@
       <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
       Coded by <a href="#">Your Name Here</a>.
     </footer>
+
+    <script src="./index.js"></script>
   </body>
 </html>
