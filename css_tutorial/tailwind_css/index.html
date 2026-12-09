@@ -42,19 +42,13 @@
       }
     </style>
   </head>
-  <!-- NOTES ON WHAT I WANT TO DO
-   work on  getting the same background color
-   work on finding which font it is exactly
-    -->
   <body
-    class="h-dvh bg-[hsl(218_40%_4%)] bg-[url(./assets/images/pattern-backdrop.svg)] bg-no-repeat bg-position-[170%] text-[hsl(208_49%_92%)] font-[orbitron]"
+    class="h-dvh bg-[hsl(218_40%_4%)] bg-[url(./assets/images/pattern-backdrop.svg)] bg-no-repeat text-[hsl(208_49%_92%)] font-[orbitron]"
   >
-    <div class="max-w-6xl h-dvh mx-auto">
+    <div class="max-w-6xl min-h-dvh mx-auto">
       <!-- Brand column starts -->
       <div class="flex w-full gap-20">
-        <div
-          class="flex-1 flex flex-col justify-between min-w-[37em] min-h-[49em] py-28"
-        >
+        <div class="flex-[1.3] flex flex-col gap-20 w-full py-28">
           <div class="flex items-center gap-2.5">
             <span><img src="./assets/images/favicon-32x32.png" alt="" /></span>
             <span class="font-[Michroma] font-bold">NEONCORE</span>
@@ -78,13 +72,19 @@
               class="flex font-[Quantico] uppercase justify-between text-[#72777f] text-[0.9rem]"
             >
               <div class="tracking-widest">Operator ID</div>
-              <div class="tracking-widest">0/5 ready</div>
+              <div class="tracking-widest" id="operator-id-display">
+                <span id="operator-id">0</span>/5 ready
+              </div>
             </div>
-            <div class="font-[Quantico] text-2xl text-[#778898]">
+            <div
+              class="font-[Quantico] text-2xl text-[#778898]"
+              id="username-display"
+            >
               UNASSIGNED
             </div>
             <ul
               class="font-[Quantico] uppercase text-[0.9rem] tracking-widest text-[#72777f]"
+              id="status-list"
             >
               <li class="flex items-center gap-3">
                 <span>Callsign</span>
@@ -115,10 +115,10 @@
           </div>
           <!--  -->
         </div>
-        <div class="flex-1 min-w-[37em] flex items-center font-[Quantico]">
+        <div class="flex-1 w-full flex items-center font-[Quantico] py-20">
           <!-- container -->
           <div
-            class="min-w-[30em] min-h-[41em] bg-[#10151b] p-12 text-[#636a74] flex flex-col gap-4 relative"
+            class="w-full bg-[#10151b] p-12 text-[#636a74] flex flex-col gap-4 relative"
           >
             <span
               class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-green-color"
@@ -203,29 +203,35 @@
                   <input
                     type="text"
                     id="password-input"
-                    class="bg-[#06090e] border w-full h-10"
+                    class="bg-[#06090e] border w-full h-10 p-3 pr-8"
                   />
                   <img
                     src="./assets/images/icon-eye.svg"
                     alt=""
                     class="absolute top-2.5 right-2 hover:cursor-pointer"
+                    id="eye-icon-1"
                   />
                 </form>
               </div>
 
               <div>
-                <div class="w-full h-0.75 grid grid-cols-4 gap-1.5 password">
+                <div
+                  class="w-full h-0.75 grid grid-cols-4 gap-1.5"
+                  id="password-meter"
+                >
                   <div class="bg-[#636a74]"></div>
                   <div class="bg-[#636a74]"></div>
                   <div class="bg-[#636a74]"></div>
                   <div class="bg-[#636a74]"></div>
                 </div>
               </div>
-              <div class="text-[0.73em]">
-                <span class="hidden" id="password-alert"
-                  ><img src="./assets/images/icon-alert.svg" alt=""
-                /></span>
-                <span id="password-info">At least 8 characters</span>
+              <div class="text-[0.73em] flex justify-between items-center">
+                <div class="flex gap-2">
+                  <span class="hidden" id="password-alert"
+                    ><img src="./assets/images/icon-alert.svg" alt=""
+                  /></span>
+                  <span id="password-info" class="">At least 8 characters</span>
+                </div>
                 <span id="password-strength" class="ml-2"></span>
               </div>
             </div>
@@ -242,20 +248,23 @@
                   <input
                     type="text"
                     id="confirm-password-input"
-                    class="bg-[#06090e] border w-full h-10"
+                    class="bg-[#06090e] border w-full h-10 p-3 pr-8"
                   />
                   <img
                     src="./assets/images/icon-eye.svg"
                     alt=""
                     class="absolute top-2.5 right-2 hover:cursor-pointer"
+                    id="eye-icon-2"
                   />
                 </form>
               </div>
-              <div class="text-[0.73em]">
+              <div class="text-[0.73em] flex gap-2">
                 <span class="hidden" id="confirm-password-alert"
                   ><img src="./assets/images/icon-alert.svg" alt=""
                 /></span>
-                <span id="confirm-password-info">Passwords do not match</span>
+                <span id="confirm-password-info" class="hidden text-red-300"
+                  >Passwords do not match</span
+                >
               </div>
             </div>
 
@@ -265,7 +274,7 @@
                   ><input
                     type="checkbox"
                     name=""
-                    id=""
+                    id="checkbox"
                     class="size-4 border border-amber-50 accent-[#] hover:cursor-pointer"
                 /></span>
                 <span class="text-[0.8em] [word-spacing:0.5em]"
@@ -283,7 +292,7 @@
                 <span class="hidden" id="accept-terms-alert"
                   ><img src="./assets/images/icon-alert.svg" alt=""
                 /></span>
-                <span id="accept-terms-info" class="text-[0.8em]"
+                <span id="accept-terms-info" class="hidden text-[0.8em]"
                   >Accept the terms to continue</span
                 >
               </div>
@@ -291,6 +300,7 @@
 
             <div
               class="w-full p-3 text-[0.8em] text-center text-black bg-gray-300 tracking-widest shadow-[2.5px_2.5px_0] shadow-green-color hover:cursor-pointer"
+              id="initialize-account-button"
             >
               INITIALISE ACCOUNT
             </div>
@@ -302,58 +312,10 @@
         </div>
       </div>
     </div>
-    <!-- NEXT THINGS TO WORK ON
- INITIALISE ACCOUNT AND THE STUFF BELOW IT
- SETTING THE FLEX PROPERTY FOR THE ELEMENTS -->
-    <!-- NEONCORE logo -->
-
-    <!-- Operator ID readout (on tablet and mobile it becomes a one-line strip: Operator ID + callsign) -->
-
-    <!-- Dynamic: ready count, then "Provisioned" after success -->
-
-    <!-- Dynamic: "Unassigned" until the callsign is valid, then the callsign -->
-    Unassigned Callsign Email Password Confirm Terms
-
-    <!-- Dynamic: row statuses -->
-    Pending Required OK Locked
-
-    <!-- Dynamic: fault codes shown on a row when its field has an error -->
-    Missing Too short Too long Bad character Malformed Mismatch
-
-    <!-- Brand column ends -->
-
-    <!-- Sign-up form starts -->
-
-    New operator All fields required
-    <!-- Mobile -->
-    All required > Callsign e.g. Vortex_07 3–20 characters: letters, numbers, _
-    or - Enter a callsign Use at least 3 characters Use 20 characters or fewer
-    Use letters, numbers, _ or - only > Email you@example.com Enter your email
-    Enter a valid email, like you@example.com > Password
-    <!-- Show / hide password button -->
-    At least 8 characters
-    <!-- Dynamic: password strength -->
-    Weak Fair Good Strong Enter a password Use at least 8 characters > Confirm
-    password
-    <!-- Show / hide password button -->
-    Confirm your password Passwords don't match I accept the Terms and Privacy
-    Policy. Accept the terms to continue Initialize account
-    <!-- Loading -->
-    Transmitting_ Already an operator? Log in
-
-    <!-- Sign-up form ends -->
-
-    <!-- Success view starts -->
-
-    // Handshake complete Operator [callsign] provisioned. Your account is
-    ready. Continue to log in
-
-    <!-- Success view ends -->
-
     <footer class="attribution">
       Challenge by
       <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
-      Coded by <a href="#">Your Name Here</a>.
+      Coded by <a href="#">Akintayo Sinmiloluwa</a>.
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/zxcvbn@4.4.2/dist/zxcvbn.js"></script>
